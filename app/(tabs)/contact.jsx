@@ -15,46 +15,35 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { buttonStyle } from "../../styles/buttonStyle";
 
 const contact = () => {
   const colorScheme = useColorScheme();
   const theme = colorScheme == "dark" ? Colors.dark : Colors.light;
   const shopAddres = "6000 Kecskemét Bethlen körút 57";
-  const emailContact = "asdfasdfasdfasdfasdfa";
-  const phone = "asdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdf";
+  const emailContact = "markogyapjas@gmail.com";
+  const phone = "06 70 540 1613";
 
   const Container = Platform.OS == "web" ? ScrollView : SafeAreaView;
   const handleMap = () => {
-    const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-      shopAddres
-    )}`;
-    Linking.openURL(url);
+    const adress= encodeURIComponent(shopAddres)
+    const url = Platform.select({
+      ios:`maps:0,0?q=${adress}`,
+      android:`geo:0,0?q=${adress}`,
+      default:`https://www.google.com/maps/search/?api=1?query=${adress}`,
+    })
+
+
+    Linking.openURL(url).catch(()=>Alert.alert('Error','Could not open map!') );
   };
 
   const handleEmail = () => {
-    const subject = "Kapcsolatfelvétel";
-    const body = "Szeretnék érdeklődni a szolgáltatásaitokkal kapcsolatban.";
 
-    const url = `mailto:${emailContact}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-
-    Linking.openURL(url).catch(() =>
-      Alert.alert("Hiba", "Nem sikerült megnyitni az e-mail klienset.")
-    );
+    const subject = encodeURIComponent('Coffee shop Inquiry')
+    Linking.openURL(`mailto:${emailContact}?subject=${subject}`).catch(()=>Alert.alert('Error','Could not mail app!'))
   };
   const handlePhone = async () => {
-    const phoneUrl =
-      Platform.OS === "web" ? `tel:${phone}` : `telprompt:${phone}`;
-
-    const supported = await Linking.canOpenURL(phoneUrl);
-
-    if (!supported) {
-      Alert.alert("Hiba", "A hívás nem támogatott ezen az eszközön.");
-      return;
-    }
-
-    Linking.openURL(phoneUrl);
+    Linking.openURL(`tel:${phone}`).catch(()=>Alert.alert('Error', 'Could not open phone app'))
   };
 
   return (
@@ -69,37 +58,44 @@ const contact = () => {
         </Text>
         <View style={styles.infoBox}>
           <Pressable onPress={handleMap}>
-            <Text style={[styles.text, { color: theme.text }]}>
+            <View style={styles.infoRow}>
               <Feather name="map-pin" size={24} color="orange" />
-              {shopAddres}
-            </Text>
+              <Text style={[styles.text, { color: theme.text }]}>
+                {shopAddres}
+              </Text>
+            </View>
           </Pressable>
+
           <View style={styles.infoBox}>
             <Pressable onPress={handlePhone}>
-              <Text style={[styles.text, { color: theme.text }]}>
+              <View style={styles.infoRow}>
                 <Feather name="phone" size={24} color="orange" />
-                {phone}
-              </Text>
+                <Text style={[styles.text, { color: theme.text }]}>
+                  {phone}
+                </Text>
+              </View>
             </Pressable>
           </View>
 
           <View style={styles.infoBox}>
             <Pressable onPress={handleEmail}>
-              <Text style={[styles.text, { color: theme.text }]}>
+              <View style={styles.infoRow}>
                 <Feather name="mail" size={24} color="orange" />
-                {emailContact}
-              </Text>
+                <Text style={[styles.text, { color: theme.text }]}>
+                  {emailContact}
+                </Text>
+              </View>
             </Pressable>
           </View>
         </View>
         <Pressable
-          style={styles.button}
+          style={buttonStyle.button}
           onPress={() =>
             Alert.alert("Message", "Köszönjük, hogy írtál nekünk!")
           }
         >
-          <Text style={[styles.buttonText, { color: theme.text }]}>
-            Küldj özenetet!
+          <Text style={[buttonStyle.buttonText, { color: theme.text }]}>
+            Küldj üzenetet!
           </Text>
         </Pressable>
       </View>
@@ -127,7 +123,7 @@ const styles = StyleSheet.create({
     padding: 0,
     margin: 0,
   },
-  button: {
+  /*button: {
     paddingVertical: 12,
     paddingHorizontal: 30,
     borderRadius: 25,
@@ -138,5 +134,10 @@ const styles = StyleSheet.create({
     fontSize: 18,
     textAlign: "center",
     fontWeight: "600",
+  },*/
+  infoRow: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

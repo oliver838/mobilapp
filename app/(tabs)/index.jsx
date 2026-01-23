@@ -13,9 +13,9 @@ const index = () => {
     <View style={styles.container}>
       <ImageBackground style={styles.image} resizeMode="cover" source={bgImg}>
         <Text style={styles.title}>Coffe Shop</Text>
-        <Link href={`/contact`} style={{marginHorizontal:"auto"}} asChild>
+        <Link href={`/menu`} style={{marginHorizontal:"auto"}} asChild>
           <Pressable style={styles.button}>
-            <Text style={styles.buttonTxt}>Contact <Ionicons name="person" size={28}/></Text>
+            <Text style={styles.buttonTxt}>Our Menu <Ionicons name="person" size={28}/></Text>
           </Pressable>
         </Link>
       </ImageBackground>
